@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#284532">
+  <meta name="description" content="Download and install Farm Freaks on Android.">
+  <link rel="icon" href="farm-icon.png" type="image/png">
+  <title>Install Farm Freaks on Android</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 100%/1.5 system-ui, sans-serif;
+      color: #232c24;
+      background: #f5f7f2;
+      --green: #294733;
+      --muted: #4f5e51;
+      --line: #dce5d9;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    h1, h2, p { margin: 0; }
+    a { color: var(--green); }
+    :focus-visible { outline: 3px solid #6b8b46; outline-offset: 4px; }
+    main { max-width: 57rem; margin: auto; padding: clamp(1.1rem, 4vw, 2.6rem) clamp(1rem, 4vw, 2.2rem) 2.5rem; }
+    header { display: flex; align-items: center; gap: .65rem; margin-bottom: 1.05rem; font-size: 1.12rem; font-weight: 750; letter-spacing: -.035em; }
+    header img { width: 2.45rem; height: 2.45rem; border-radius: .65rem; }
+    .intro { position: relative; isolation: isolate; overflow: hidden; border-radius: 1.25rem; background: #243a29; color: #fff; }
+    .intro::before { content: ''; position: absolute; inset: 0 0 0 43%; z-index: -2; background: url('paddock-hen.webp') 58% 32% / cover; }
+    .intro::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #243a29 41%, #243a29d4 53%, #243a2920 78%); }
+    .intro > div { padding: clamp(1.45rem, 5.5vw, 3.6rem); }
+    h1 { font-size: clamp(2.15rem, 6.4vw, 4rem); font-weight: 760; line-height: 1.01; letter-spacing: -.065em; }
+    h1 span { display: block; }
+    .intro p { margin-top: .7rem; color: #f1f5ed; }
+    .download { display: inline-flex; justify-content: center; align-items: center; min-height: 3.55rem; margin-top: 1.35rem; padding: .6rem 1.1rem; border-radius: .65rem; background: #dff1ae; color: #243522; font-size: 1.05rem; font-weight: 750; text-decoration: none; }
+    .download:hover { background: #edf8ce; }
+    .instructions, details { margin-top: 1rem; border: 1px solid var(--line); border-radius: .9rem; background: #fff; }
+    .instructions { padding: 1rem 1.15rem; }
+    h2 { font-size: 1.07rem; font-weight: 760; letter-spacing: -.02em; }
+    ol { margin: .5rem 0 0; padding-left: 1.4rem; }
+    li { padding-left: .2rem; }
+    li + li { margin-top: .55rem; }
+    li::marker { font-weight: 750; color: var(--green); }
+    .permission { margin: .65rem 0 0; color: var(--muted); font-size: .925rem; }
+    summary { display: flex; min-height: 3.05rem; align-items: center; padding: .55rem 1.15rem; cursor: pointer; font-weight: 700; }
+    summary::after { content: '+'; margin-left: auto; color: var(--green); font-size: 1.3rem; line-height: 1; }
+    details[open] summary::after { content: '−'; }
+    .details-body { padding: 0 1.15rem .9rem; }
+    .details-body p { margin-top: .55rem; color: var(--muted); }
+    @media (max-width: 30rem) {
+      .intro::before { left: 36%; }
+      .intro::after { background: linear-gradient(90deg, #243a29 21%, #243a29ca 55%, #243a2940 100%); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header><img src="farm-icon.png" width="40" height="40" alt="">Farm Freaks</header>
+    <section class="intro" aria-labelledby="install-title">
+      <div>
+        <h1 id="install-title">Install <span>Farm Freaks</span></h1>
+        <p>For Android phones</p>
+        <a class="download" id="download" href="https://github.com/Geurtsy/FarmFreaks-Downloads/releases/latest">Download Farm Freaks</a>
+      </div>
+    </section>
+    <section class="instructions" aria-labelledby="after-download">
+      <h2 id="after-download">After downloading</h2>
+      <ol>
+        <li>Open the downloaded file and tap <strong>Install</strong>.</li>
+        <li>Open Farm Freaks and sign in while you have reception. Wait for <strong>Synced</strong> before heading out.</li>
+      </ol>
+      <p class="permission">If Android asks for permission, tap <strong>Settings</strong>, turn on <strong>Allow from this source</strong>, then go back and tap <strong>Install</strong>.</p>
+    </section>
+    <details>
+      <summary>Get update alerts</summary>
+      <div class="details-body">
+        <ol>
+          <li><a href="https://obtainium.imranr.dev/">Install Obtainium</a>.</li>
+          <li><a href="obtainium://add?url=https%3A%2F%2Fgithub.com%2FGeurtsy%2FFarmFreaks-Downloads">Add Farm Freaks in Obtainium</a> and tap <strong>Add</strong>.</li>
+        </ol>
+        <p>If the second link doesn’t open, tap <strong>Add App</strong> in Obtainium and paste the <a href="https://github.com/Geurtsy/FarmFreaks-Downloads">downloads repo link</a>.</p>
+      </div>
+    </details>
+  </main>
+  <script type="module">
+    const repo = 'Geurtsy/FarmFreaks-Downloads';
+    const response = await fetch(`https://api.github.com/repos/${repo}/releases/latest`)
+      .catch(() => null);
+    if (response?.ok) {
+      const release = await response.json().catch(() => null);
+      const apk = release?.assets?.find((asset) =>
+        asset.state === 'uploaded' && /^Farm-Freaks-[0-9]+\.[0-9]+\.[0-9]+\.apk$/.test(asset.name)
+      );
+      if (apk) {
+        const url = new URL(apk.browser_download_url);
+        if (url.origin === 'https://github.com' && url.pathname.startsWith(`/${repo}/releases/download/`)) {
+          document.querySelector('#download').href = url.href;
+        }
+      }
+    }
+  </script>
+</body>
+</html>
