@@ -9,15 +9,15 @@
     <link rel="icon" href="./farm-icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="./farm-icon-192.png">
     <title>Farm Freaks</title>
-    <script type="module" crossorigin src="./assets/index-DZ43mGiB.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-ByvV7A3R.css">
+    <script type="module" crossorigin src="./assets/index-CTIMQ9D7.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BhRzm_PP.css">
   </head>
   <body>
     <div class="layout">
       <aside class="sidebar">
         <a class="brand" href="./" aria-label="Farm Freaks home">
           <span class="brand-icon"><i data-lucide="sprout"></i></span>
-          <span>Farm <strong>Freaks</strong></span>
+          <span translate="no">Farm <strong>Freaks</strong></span>
         </a>
         <nav class="navigation" aria-label="Farm tools">
           <button type="button" hidden data-demo-nav data-action="navigate" data-id="today"><i data-lucide="house"></i> Today</button>
@@ -40,6 +40,13 @@
             <button type="button" data-view-as="employee" aria-pressed="false"><i data-lucide="circle-user-round"></i>Employee</button>
             <button type="button" data-view-as="administrator" aria-pressed="true"><i data-lucide="shield-check"></i>Administrator</button>
           </div>
+          <label class="language-picker" translate="no">
+            <i data-lucide="languages"></i>
+            <select id="language" aria-label="Language / Bahasa">
+              <option lang="en" value="en">English</option>
+              <option lang="id" value="id">Bahasa Indonesia</option>
+            </select>
+          </label>
           <div id="sync-status" role="status"></div>
           <div id="demo-actions" hidden></div>
           <label id="demo-person" hidden><i data-lucide="circle-user-round"></i><select aria-label="Sample employee" data-work-select="worker"></select></label>
@@ -69,6 +76,6 @@
         <div class="dialog-actions"><button class="button button-outline" type="button" data-action="close">Cancel</button><button type="submit" class="button button-primary" id="editor-submit"></button></div>
       </form>
     </dialog>
-    <div id="toast" class="toast" role="status" hidden></div>
+    <div id="toast" class="toast" role="status" hidden></div>
   </body>
 </html>

@@ -70,8 +70,9 @@
       </div>
     </section>
     <section class="instructions preview" aria-labelledby="preview-title">
-      <h2 id="preview-title">Try the Farm Freaks 0.4.0 demo</h2>
-      <p class="permission">In the app, choose <strong>Tools → Open demo</strong> or <strong>Explore a sample farm</strong> at sign-in. Assign a shed repair, clock in, review the timesheet and download a sample payslip. Switch roles on the same device. All records are fictional.</p>
+      <h2 id="preview-title">Try the Farm Freaks 0.5.0 demo</h2>
+      <p class="permission">Choose <strong>English</strong> or <strong>Bahasa Indonesia</strong> in the toolbar. Try assigning a repair and switching languages to see the translated instructions. Use <strong>Show original</strong> to check important details. Demo records are fictional.</p>
+      <p class="permission" lang="id">Pilih <strong>Bahasa Indonesia</strong> di bagian atas layar. Catatan diterjemahkan langsung di perangkat, termasuk saat luring. Ketuk <strong>Lihat teks asli</strong> untuk memeriksa instruksi penting.</p>
       <a href="demo/">Open the demo in your browser →</a>
     </section>
     <section class="instructions" id="apple" aria-labelledby="apple-title">
@@ -82,11 +83,11 @@
         <li>If you see <strong>Open as Web App</strong>, leave it on. Tap <strong>Add</strong>.</li>
         <li>Open the Farm Freaks icon on your Home Screen and sign in. Wait for <strong>Synced</strong> before heading out.</li>
       </ol>
-      <p class="permission">Already installed? Open the app online, then close all Farm Freaks windows and reopen it. Look for <strong>0.4.0</strong> under <strong>Tools</strong>.</p>
+      <p class="permission">Already installed? Open the app online and allow about 49 MB for offline translation. Close all Farm Freaks windows, then reopen the app. Look for the language selector at the top. You can keep your existing Home Screen icon.</p>
     </section>
     <section class="instructions" id="android" aria-labelledby="android-title">
       <h2 id="android-title">Android</h2>
-      <a class="download" id="download" href="https://github.com/Geurtsy/FarmFreaks-Downloads/releases/download/v0.4.0/Farm-Freaks-0.4.0.apk">Download Farm Freaks</a>
+      <a class="download" id="download" href="https://github.com/Geurtsy/FarmFreaks-Downloads/releases/download/v0.5.0/Farm-Freaks-0.5.0.apk">Download Farm Freaks 0.5.0</a>
       <ol>
         <li>Open the downloaded file and tap <strong>Install</strong>.</li>
         <li>Open Farm Freaks and sign in while you have reception. Wait for <strong>Synced</strong> before heading out.</li>
@@ -113,7 +114,9 @@
       if (apk) {
         const url = new URL(apk.browser_download_url);
         if (url.origin === 'https://github.com' && url.pathname.startsWith(`/${repo}/releases/download/`)) {
-          document.querySelector('#download').href = url.href;
+          const link = document.querySelector('#download');
+          link.href = url.href;
+          link.textContent = 'Download Farm Freaks ' + apk.name.slice('Farm-Freaks-'.length, -4);
         }
       }
     }

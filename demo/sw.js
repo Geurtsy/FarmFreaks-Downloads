@@ -1,8 +1,8 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = `farm-freaks-${scope.pathname}-`;
-const version = `${cachePrefix}${"b6cd7112590562d6"}`;
+const version = `${cachePrefix}${"c441898ebbf78f24"}`;
 const entry = new URL('index.html', scope).href;
-const assets = new Set(["farm-icon-192.png","farm-icon-512.png","index.html","manifest.webmanifest"].map((asset) => new URL(asset, scope).href));
+const assets = new Set(["farm-icon-192.png","farm-icon-512.png","index.html","manifest.webmanifest","translation/bergamot-translator-worker.js","translation/bergamot-translator-worker.wasm","translation/enid.lex","translation/enid.model","translation/enid.vocab","translation/iden.lex","translation/iden.model","translation/iden.vocab","translation/translator-worker.js"].map((asset) => new URL(asset, scope).href));
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(version).then((cache) => cache.addAll([...assets])));
