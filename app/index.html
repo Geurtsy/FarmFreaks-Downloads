@@ -9,8 +9,8 @@
     <link rel="icon" href="./farm-icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="./farm-icon-192.png">
     <title>Farm Freaks</title>
-    <script type="module" crossorigin src="./assets/index-B_jtVxNA.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Cm6faLS8.css">
+    <script type="module" crossorigin src="./assets/index-DZ43mGiB.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-ByvV7A3R.css">
   </head>
   <body>
     <div class="layout">
@@ -20,10 +20,14 @@
           <span>Farm <strong>Freaks</strong></span>
         </a>
         <nav class="navigation" aria-label="Farm tools">
+          <button type="button" hidden data-demo-nav data-action="navigate" data-id="today"><i data-lucide="house"></i> Today</button>
           <button type="button" data-action="navigate" data-id="farm" aria-current="page"><i data-lucide="layout-grid"></i> Farm</button>
+          <button type="button" hidden data-demo-nav data-action="navigate" data-id="roster"><i data-lucide="calendar-days"></i> Roster</button>
+          <button type="button" hidden data-demo-nav data-action="navigate" data-id="tasks"><i data-lucide="list-checks"></i> Tasks</button>
           <button type="button" data-action="navigate" data-id="animals"><i data-lucide="bird"></i><span class="nav-long">Animal groups</span><span class="nav-short">Animals</span></button>
           <button type="button" data-action="navigate" data-id="maintenance"><i data-lucide="wrench"></i><span class="nav-long">Maintenance</span><span class="nav-short">Repairs</span></button>
           <button type="button" data-action="navigate" data-id="payroll"><i data-lucide="wallet"></i><span id="pay-nav-label">Payroll</span></button>
+          <button type="button" hidden data-demo-nav data-action="navigate" data-id="insights"><i data-lucide="chart-no-axes-combined"></i> Analytics</button>
           <button type="button" data-action="navigate" data-id="tools"><i data-lucide="layers"></i><span class="nav-long">Farm tools</span><span class="nav-short">Tools</span></button>
         </nav>
         <div class="sidebar-bottom" id="workspace-status"></div>
@@ -37,8 +41,11 @@
             <button type="button" data-view-as="administrator" aria-pressed="true"><i data-lucide="shield-check"></i>Administrator</button>
           </div>
           <div id="sync-status" role="status"></div>
+          <div id="demo-actions" hidden></div>
+          <label id="demo-person" hidden><i data-lucide="circle-user-round"></i><select aria-label="Sample employee" data-work-select="worker"></select></label>
         </div>
         <div class="content">
+          <div id="demo-date" hidden></div>
           <section class="update-panel" id="app-update" aria-labelledby="app-update-heading" hidden>
             <div><h2 id="app-update-heading">App update available</h2><p id="app-update-status" role="status"></p></div>
             <button class="button button-primary" id="app-update-install" type="button">Update Farm Freaks</button>
@@ -62,6 +69,6 @@
         <div class="dialog-actions"><button class="button button-outline" type="button" data-action="close">Cancel</button><button type="submit" class="button button-primary" id="editor-submit"></button></div>
       </form>
     </dialog>
-    <div id="toast" class="toast" role="status" hidden></div>
+    <div id="toast" class="toast" role="status" hidden></div>
   </body>
 </html>
