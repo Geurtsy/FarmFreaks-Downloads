@@ -44,6 +44,8 @@
     li + li { margin-top: .55rem; }
     li::marker { font-weight: 750; color: var(--green); }
     .permission { margin: .65rem 0 0; color: var(--muted); font-size: .925rem; }
+    .preview { background: #e6f2df; border-color: #c6dbbe; }
+    .preview a { display: inline-block; font-weight: 740; padding: .6rem 0 .1rem; text-underline-offset: .2rem; }
     summary { display: flex; min-height: 3.05rem; align-items: center; padding: .55rem 1.15rem; cursor: pointer; font-weight: 700; }
     summary::after { content: '+'; margin-left: auto; color: var(--green); font-size: 1.3rem; line-height: 1; }
     details[open] summary::after { content: '−'; }
@@ -67,6 +69,11 @@
         </div>
       </div>
     </section>
+    <section class="instructions preview" aria-labelledby="preview-title">
+      <h2 id="preview-title">Try the payroll preview</h2>
+      <p class="permission">Open <strong>Payroll</strong> in Farm Freaks 0.3.0, or try it here without signing in. Explore 20 fictional workers, check a timesheet or switch to <strong>Worker view</strong>. No real payments or reports are sent.</p>
+      <a href="demo/?payroll=1">Open the sample pay run →</a>
+    </section>
     <section class="instructions" id="apple" aria-labelledby="apple-title">
       <h2 id="apple-title">iPhone or iPad</h2>
       <a class="download" href="app/">Open Farm Freaks</a>
@@ -75,10 +82,11 @@
         <li>If you see <strong>Open as Web App</strong>, leave it on. Tap <strong>Add</strong>.</li>
         <li>Open the Farm Freaks icon on your Home Screen and sign in. Wait for <strong>Synced</strong> before heading out.</li>
       </ol>
+      <p class="permission">Already installed? Open the app online, then close all Farm Freaks windows and reopen it to pick up the update. You can open Payroll without signing in.</p>
     </section>
     <section class="instructions" id="android" aria-labelledby="android-title">
       <h2 id="android-title">Android</h2>
-      <a class="download" id="download" href="https://github.com/Geurtsy/FarmFreaks-Downloads/releases/latest">Download Farm Freaks</a>
+      <a class="download" id="download" href="https://github.com/Geurtsy/FarmFreaks-Downloads/releases/download/v0.3.0/Farm-Freaks-0.3.0.apk">Download Farm Freaks</a>
       <ol>
         <li>Open the downloaded file and tap <strong>Install</strong>.</li>
         <li>Open Farm Freaks and sign in while you have reception. Wait for <strong>Synced</strong> before heading out.</li>

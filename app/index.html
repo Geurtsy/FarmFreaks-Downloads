@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#253d2c">
-    <meta name="description" content="Track animal groups and record losses, even when you're offline.">
+    <meta name="theme-color" content="#101512">
+    <meta name="description" content="Manage sheds, feed schedules, mortality and maintenance. Explore a disconnected payroll preview with sample workers.">
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" href="./farm-icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="./farm-icon-192.png">
-    <title>Mortality Tracker | Farm Freaks</title>
-    <script type="module" crossorigin src="./assets/index-CtyOO8Vf.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CBxalwJG.css">
+    <title>Farm Freaks</title>
+    <script type="module" crossorigin src="./assets/index-DSYjdsIJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CQOFyW8H.css">
   </head>
   <body>
     <div class="layout">
@@ -19,24 +19,29 @@
           <span class="brand-icon"><i data-lucide="sprout"></i></span>
           <span>Farm <strong>Freaks</strong></span>
         </a>
-        <nav aria-label="Farm tools"><a class="nav-active" href="./" aria-current="page"><i data-lucide="clipboard-list"></i> Mortality tracker</a></nav>
+        <nav class="navigation" aria-label="Farm tools">
+          <button type="button" data-action="navigate" data-id="farm" aria-current="page"><i data-lucide="layout-grid"></i> Farm</button>
+          <button type="button" data-action="navigate" data-id="animals"><i data-lucide="bird"></i><span class="nav-long">Animal groups</span><span class="nav-short">Animals</span></button>
+          <button type="button" data-action="navigate" data-id="maintenance"><i data-lucide="wrench"></i><span class="nav-long">Maintenance</span><span class="nav-short">Repairs</span></button>
+          <button type="button" data-action="navigate" data-id="payroll"><i data-lucide="wallet"></i>Payroll</button>
+          <button type="button" data-action="navigate" data-id="tools"><i data-lucide="layers"></i><span class="nav-long">Farm tools</span><span class="nav-short">Tools</span></button>
+        </nav>
         <div class="sidebar-bottom" id="workspace-status"></div>
       </aside>
       <main class="main">
-        <div class="toolbar"><div class="breadcrumb"><i data-lucide="map-pin"></i><span>Farm records</span><span class="crumb-divider">/</span><strong>Mortality</strong></div><div id="sync-status" role="status"></div></div>
+        <div class="toolbar"><div class="breadcrumb"><i data-lucide="map-pin"></i><span>Workspace</span><span class="crumb-divider">/</span><strong id="breadcrumb-page">Farm</strong></div><div id="sync-status" role="status"></div></div>
         <div class="content">
           <section class="update-panel" id="app-update" aria-labelledby="app-update-heading" hidden>
             <div><h2 id="app-update-heading">App update available</h2><p id="app-update-status" role="status"></p></div>
             <button class="button button-primary" id="app-update-install" type="button">Update Farm Freaks</button>
           </section>
-          <section class="hero" aria-labelledby="page-title">
-            <div class="hero-content">
-              <h1 id="page-title">Mortality tracker</h1>
-              <p>Keep track of live animals and record losses across your farm.</p>
-              <button class="button button-hero" type="button" data-action="new"><i data-lucide="plus"></i> New group</button>
-            </div>
+          <header id="page-header" class="page-header"></header>
+          <div id="sync-notices"></div>
+          <section id="tracker" aria-labelledby="page-title"></section>
+          <section id="payroll-preview" aria-labelledby="payroll-title" hidden>
+            <div data-screen></div>
+            <dialog id="pay-dialog" aria-labelledby="pay-dialog-title"></dialog>
           </section>
-          <section id="tracker" aria-label="Mortality records"></section>
           <button class="update-check" id="app-update-check" type="button" hidden>Check for updates</button>
         </div>
       </main>

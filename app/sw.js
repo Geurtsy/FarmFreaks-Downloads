@@ -1,8 +1,8 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = `farm-freaks-${scope.pathname}-`;
-const version = `${cachePrefix}${"d97eb939e5e05eb7"}`;
+const version = `${cachePrefix}${"1fc18caa09ea2a9c"}`;
 const entry = new URL('index.html', scope).href;
-const assets = new Set(["assets/dist-BLm7Vzq0.js","assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2","assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2","assets/index-CBxalwJG.css","assets/index-CtyOO8Vf.js","assets/web-B6O6zGS6.js","assets/web-Dt0ZNhVj.js","farm-icon-192.png","farm-icon-512.png","farm-icon.svg","index.html","manifest.webmanifest","paddock-hen.webp"].map((asset) => new URL(asset, scope).href));
+const assets = new Set(["assets/dist-BLm7Vzq0.js","assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2","assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2","assets/index-CQOFyW8H.css","assets/index-DSYjdsIJ.js","assets/payroll-landscape-DlAquZkK.svg","assets/web-CfK1hwo2.js","assets/web-DOM6jYts.js","farm-icon-192.png","farm-icon-512.png","farm-icon.svg","index.html","manifest.webmanifest","paddock-hen.webp"].map((asset) => new URL(asset, scope).href));
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(version).then((cache) => cache.addAll([...assets])));
