@@ -9,8 +9,8 @@
     <link rel="icon" href="./farm-icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="./farm-icon-192.png">
     <title>Farm Freaks</title>
-    <script type="module" crossorigin src="./assets/index-BK1t63jZ.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Cxz6_N0s.css">
+    <script type="module" crossorigin src="./assets/index-CYdSVdd8.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BADVr0qJ.css">
   </head>
   <body>
     <div class="layout">
@@ -23,13 +23,21 @@
           <button type="button" data-action="navigate" data-id="farm" aria-current="page"><i data-lucide="layout-grid"></i> Farm</button>
           <button type="button" data-action="navigate" data-id="animals"><i data-lucide="bird"></i><span class="nav-long">Animal groups</span><span class="nav-short">Animals</span></button>
           <button type="button" data-action="navigate" data-id="maintenance"><i data-lucide="wrench"></i><span class="nav-long">Maintenance</span><span class="nav-short">Repairs</span></button>
-          <button type="button" data-action="navigate" data-id="payroll"><i data-lucide="wallet"></i>Payroll</button>
+          <button type="button" data-action="navigate" data-id="payroll"><i data-lucide="wallet"></i><span id="pay-nav-label">Payroll</span></button>
           <button type="button" data-action="navigate" data-id="tools"><i data-lucide="layers"></i><span class="nav-long">Farm tools</span><span class="nav-short">Tools</span></button>
         </nav>
         <div class="sidebar-bottom" id="workspace-status"></div>
       </aside>
       <main class="main">
-        <div class="toolbar"><div class="breadcrumb"><i data-lucide="map-pin"></i><span>Workspace</span><span class="crumb-divider">/</span><strong id="breadcrumb-page">Farm</strong></div><div id="sync-status" role="status"></div></div>
+        <div class="toolbar">
+          <div class="breadcrumb"><i data-lucide="map-pin"></i><span>Workspace</span><span class="crumb-divider">/</span><strong id="breadcrumb-page">Farm</strong></div>
+          <div id="view-as" role="group" aria-label="Preview as" hidden>
+            <span>View as</span>
+            <button type="button" data-view-as="employee" aria-pressed="false"><i data-lucide="circle-user-round"></i>Employee</button>
+            <button type="button" data-view-as="administrator" aria-pressed="true"><i data-lucide="shield-check"></i>Administrator</button>
+          </div>
+          <div id="sync-status" role="status"></div>
+        </div>
         <div class="content">
           <section class="update-panel" id="app-update" aria-labelledby="app-update-heading" hidden>
             <div><h2 id="app-update-heading">App update available</h2><p id="app-update-status" role="status"></p></div>
