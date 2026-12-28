@@ -7,6 +7,23 @@
   <meta name="description" content="Install Farm Freaks on iPhone, iPad or Android.">
   <link rel="icon" href="farm-icon.png" type="image/png">
   <title>Install Farm Freaks</title>
+  <script>
+    const guideKey = 'farm-freaks:language:install';
+    function setGuideLanguage(lang) {
+      const id = lang === 'id';
+      document.documentElement.lang = id ? 'id' : 'en-AU';
+      document.title = id ? 'Instal Farm Freaks' : 'Install Farm Freaks';
+      document.querySelector('meta[name="description"]').content = id
+        ? 'Panduan instalasi Farm Freaks untuk iPhone, iPad, dan Android.'
+        : 'Install Farm Freaks on iPhone, iPad or Android.';
+    }
+    const requested = new URLSearchParams(location.search).get('lang');
+    let saved;
+    try {
+      saved = localStorage.getItem(guideKey) || localStorage.getItem('farm-freaks:language:login');
+    } catch { /* Private browsing can disable storage. */ }
+    setGuideLanguage(['en', 'id'].includes(requested) ? requested : saved || navigator.language.split('-')[0]);
+  </script>
   <style>
     :root {
       color-scheme: light;
@@ -25,15 +42,25 @@
     main { max-width: 57rem; margin: auto; padding: clamp(1.1rem, 4vw, 2.6rem) clamp(1rem, 4vw, 2.2rem) 2.5rem; }
     header { display: flex; align-items: center; gap: .65rem; margin-bottom: 1.05rem; font-size: 1.12rem; font-weight: 750; letter-spacing: -.035em; }
     header img { width: 2.45rem; height: 2.45rem; border-radius: .65rem; }
+    header { flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: .65rem; }
+    .languages { display: inline-flex; margin-left: auto; padding: .2rem; border: 1px solid #cddbc9; border-radius: 2rem; background: white; }
+    .languages a { display: inline-flex; align-items: center; justify-content: center; min-height: 2.5rem; padding: .35rem .9rem; border-radius: 2rem; font-size: .92rem; letter-spacing: normal; font-weight: 650; text-decoration: none; }
+    .languages a:hover { background: #e6f2df; }
+    .languages a[aria-current] { background: var(--green); color: white; }
+    html[lang="id"] main > :not(header) [lang="en"],
+    html[lang="en-AU"] main > :not(header) [lang="id"] { display: none; }
+    section[id] { scroll-margin-top: 1rem; }
     .intro { position: relative; isolation: isolate; overflow: hidden; border-radius: 1.25rem; background: #243a29; color: #fff; }
     .intro::before { content: ''; position: absolute; inset: 0 0 0 43%; z-index: -2; background: url('paddock-hen.webp') 58% 32% / cover; }
     .intro::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #243a29 41%, #243a29d4 53%, #243a2920 78%); }
     .intro > div { padding: clamp(1.45rem, 5.5vw, 3.6rem); }
     h1 { font-size: clamp(2.15rem, 6.4vw, 4rem); font-weight: 760; line-height: 1.01; letter-spacing: -.065em; }
-    h1 span { display: block; }
+    h1 .name { display: block; }
     .intro p { margin-top: .7rem; color: #f1f5ed; }
     .phone-links { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.35rem; }
     .download { display: inline-flex; justify-content: center; align-items: center; min-height: 3rem; padding: .6rem 1.1rem; border-radius: .65rem; background: #dff1ae; color: #243522; font-size: 1.05rem; font-weight: 750; text-decoration: none; }
+    #download { display: inline-block; padding-block: .72rem; text-align: center; }
     .download:hover { background: #edf8ce; }
     .instructions, details { margin-top: 1rem; border: 1px solid var(--line); border-radius: .9rem; background: #fff; }
     .instructions { padding: 1rem 1.15rem; }
@@ -52,56 +79,105 @@
     .details-body { padding: 0 1.15rem .9rem; }
     .details-body p { margin-top: .55rem; color: var(--muted); }
     @media (max-width: 30rem) {
+      .languages { width: 100%; }
+      .languages a { flex: 1 0 auto; min-height: 2.75rem; padding-inline: .5rem; }
       .intro::before { left: 36%; }
       .intro::after { background: linear-gradient(90deg, #243a29 21%, #243a29ca 55%, #243a2940 100%); }
     }
   </style>
+  <noscript><style>
+    .languages { display: none; }
+    html[lang="en-AU"] main > :not(header) [lang="id"] { display: revert; }
+  </style></noscript>
 </head>
 <body>
   <main>
-    <header><img src="farm-icon.png" width="40" height="40" alt="">Farm Freaks</header>
+    <header>
+      <span class="brand"><img src="farm-icon.png" width="40" height="40" alt="">Farm Freaks</span>
+      <nav class="languages" aria-label="Language / Bahasa">
+        <a lang="en" href="?lang=en">English</a>
+        <a lang="id" href="?lang=id">Bahasa Indonesia</a>
+      </nav>
+    </header>
     <section class="intro" aria-labelledby="install-title">
       <div>
-        <h1 id="install-title">Install <span>Farm Freaks</span></h1>
+        <h1 id="install-title"><span lang="en">Install</span> <span lang="id">Instal</span> <span class="name">Farm Freaks</span></h1>
         <div class="phone-links">
-          <a class="download" href="#apple">iPhone or iPad</a>
+          <a class="download" href="#apple"><span lang="en">iPhone or iPad</span> <span lang="id">iPhone atau iPad</span></a>
           <a class="download" href="#android">Android</a>
         </div>
       </div>
     </section>
     <section class="instructions preview" aria-labelledby="preview-title">
-      <h2 id="preview-title">Try the Farm Freaks 0.5.0 demo</h2>
-      <p class="permission">Choose <strong>English</strong> or <strong>Bahasa Indonesia</strong> in the toolbar. Try assigning a repair and switching languages to see the translated instructions. Use <strong>Show original</strong> to check important details. Demo records are fictional.</p>
-      <p class="permission" lang="id">Pilih <strong>Bahasa Indonesia</strong> di bagian atas layar. Catatan diterjemahkan langsung di perangkat, termasuk saat luring. Ketuk <strong>Lihat teks asli</strong> untuk memeriksa instruksi penting.</p>
-      <a href="demo/">Open the demo in your browser →</a>
+      <h2 id="preview-title"><span lang="en">Try the Farm Freaks 0.5.0 demo</span> <span lang="id">Coba demo Farm Freaks 0.5.0</span></h2>
+      <p class="permission" lang="en">Choose <strong>English</strong> or <strong>Bahasa Indonesia</strong> in the toolbar. Try assigning a repair and switching languages to see the translated instructions. Use <strong>Show original</strong> to check important details. Demo records are fictional.</p>
+      <p class="permission" lang="id">Pilih <strong>English</strong> atau <strong>Bahasa Indonesia</strong> di bagian atas layar. Coba tugaskan perbaikan kepada seorang pekerja, lalu ganti bahasa untuk melihat terjemahan petunjuknya. Ketuk <strong>Lihat teks asli</strong> untuk memeriksa detail penting. Semua data demo bersifat fiktif.</p>
+      <a href="demo/"><span lang="en">Open the demo in your browser →</span> <span lang="id">Buka demo di peramban →</span></a>
     </section>
     <section class="instructions" id="apple" aria-labelledby="apple-title">
-      <h2 id="apple-title">iPhone or iPad</h2>
-      <a class="download" href="app/">Open Farm Freaks</a>
-      <ol>
+      <h2 id="apple-title"><span lang="en">iPhone or iPad</span> <span lang="id">iPhone atau iPad</span></h2>
+      <a class="download" href="app/"><span lang="en">Open Farm Freaks</span> <span lang="id">Buka Farm Freaks</span></a>
+      <ol lang="en">
         <li>Open Farm Freaks in <strong>Safari</strong>, tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.</li>
         <li>If you see <strong>Open as Web App</strong>, leave it on. Tap <strong>Add</strong>.</li>
-        <li>Open the Farm Freaks icon on your Home Screen and sign in. Wait for <strong>Synced</strong> before heading out.</li>
+        <li>Open Farm Freaks from your Home Screen and sign in. Wait for <strong>Synced</strong> before heading out.</li>
       </ol>
-      <p class="permission">Already installed? Open the app online and allow about 49 MB for offline translation. Close all Farm Freaks windows, then reopen the app. Look for the language selector at the top. You can keep your existing Home Screen icon.</p>
+      <ol lang="id">
+        <li>Buka Farm Freaks di <strong>Safari</strong>. Ketuk <strong>Bagikan</strong>, lalu pilih <strong>Tambah ke Layar Utama</strong>.</li>
+        <li>Jika ada pilihan <strong>Buka sebagai App Web</strong>, pastikan pilihan itu aktif. Ketuk <strong>Tambah</strong>.</li>
+        <li>Ketuk ikon Farm Freaks di Layar Utama. Pilih <strong>Bahasa Indonesia</strong> di bagian atas layar, lalu masuk. Tunggu hingga muncul status <strong>Tersinkron</strong> sebelum bekerja di luar jangkauan internet.</li>
+      </ol>
+      <p class="permission" lang="en">Already installed? Open the app online and allow about 49 MB for offline translation. Close all Farm Freaks windows, then reopen the app. Look for the language selector at the top. You can keep your existing Home Screen icon.</p>
+      <p class="permission" lang="id">Sudah terpasang? Buka aplikasi saat terhubung ke internet. Tunggu hingga berkas terjemahan luring selesai diunduh (sekitar 49 MB). Tutup semua jendela Farm Freaks, lalu buka kembali aplikasi dari ikon yang sama di Layar Utama. Pilihan bahasa ada di bagian atas layar.</p>
     </section>
     <section class="instructions" id="android" aria-labelledby="android-title">
       <h2 id="android-title">Android</h2>
-      <a class="download" id="download" href="https://github.com/Geurtsy/FarmFreaks-Downloads/releases/download/v0.5.0/Farm-Freaks-0.5.0.apk">Download Farm Freaks 0.5.0</a>
-      <ol>
+      <a class="download" id="download" href="https://github.com/Geurtsy/FarmFreaks-Downloads/releases/download/v0.5.0/Farm-Freaks-0.5.0.apk"><span lang="en">Download</span> <span lang="id">Unduh</span> Farm Freaks <span id="apk-version">0.5.0</span></a>
+      <ol lang="en">
         <li>Open the downloaded file and tap <strong>Install</strong>.</li>
         <li>Open Farm Freaks and sign in while you have reception. Wait for <strong>Synced</strong> before heading out.</li>
       </ol>
-      <p class="permission">If Android asks for permission, tap <strong>Settings</strong>, turn on <strong>Allow from this source</strong>, then go back and tap <strong>Install</strong>.</p>
+      <ol lang="id">
+        <li>Buka berkas APK yang sudah diunduh, lalu ketuk <strong>Instal</strong>.</li>
+        <li>Buka Farm Freaks saat terhubung ke internet. Pilih <strong>Bahasa Indonesia</strong> di bagian atas layar, lalu masuk. Tunggu hingga muncul status <strong>Tersinkron</strong> sebelum bekerja di luar jangkauan internet.</li>
+      </ol>
+      <p class="permission" lang="en">If Android asks for permission, tap <strong>Settings</strong>, turn on <strong>Allow from this source</strong>, then go back and tap <strong>Install</strong>.</p>
+      <p class="permission" lang="id">Jika Android meminta izin, ketuk <strong>Setelan</strong> dan aktifkan <strong>Izinkan dari sumber ini</strong>. Kembali ke layar sebelumnya, lalu ketuk <strong>Instal</strong>.</p>
     </section>
     <details>
-      <summary>Update Farm Freaks on Android</summary>
-      <div class="details-body">
+      <summary><span lang="en">Update Farm Freaks on Android</span> <span lang="id">Perbarui Farm Freaks di Android</span></summary>
+      <div class="details-body" lang="en">
         <p>Farm Freaks checks for new versions when you’re online. If an update is available, tap <strong>Update Farm Freaks</strong> in the app and follow Android’s prompt.</p>
         <p>If you installed version 0.1.0, use the download button above once to get the updater.</p>
       </div>
+      <div class="details-body" lang="id">
+        <p>Farm Freaks memeriksa pembaruan saat perangkat terhubung ke internet. Jika tersedia versi baru, ketuk <strong>Perbarui Farm Freaks</strong> di aplikasi dan ikuti petunjuk di layar Android.</p>
+        <p>Jika Anda masih menggunakan versi 0.1.0, ketuk tombol <strong>Unduh Farm Freaks</strong> di atas dan instal versi terbaru agar aplikasi bisa memeriksa pembaruan berikutnya.</p>
+      </div>
     </details>
   </main>
+  <script>
+    const links = document.querySelectorAll('.languages a');
+    function updateLanguageLinks() {
+      for (const link of links) {
+        link.href = '?lang=' + link.lang + location.hash;
+        if (link.lang === document.documentElement.lang.split('-')[0]) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      }
+    }
+    for (const link of links) {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        setGuideLanguage(link.lang);
+        try { localStorage.setItem(guideKey, link.lang); } catch { /* Keep the URL preference. */ }
+        history.replaceState(null, '', link.href);
+        updateLanguageLinks();
+      });
+    }
+    updateLanguageLinks();
+    window.addEventListener('hashchange', updateLanguageLinks);
+  </script>
   <script type="module">
     const repo = 'Geurtsy/FarmFreaks-Downloads';
     const response = await fetch(`https://api.github.com/repos/${repo}/releases/latest`)
@@ -116,7 +192,7 @@
         if (url.origin === 'https://github.com' && url.pathname.startsWith(`/${repo}/releases/download/`)) {
           const link = document.querySelector('#download');
           link.href = url.href;
-          link.textContent = 'Download Farm Freaks ' + apk.name.slice('Farm-Freaks-'.length, -4);
+          document.querySelector('#apk-version').textContent = apk.name.slice('Farm-Freaks-'.length, -4);
         }
       }
     }
